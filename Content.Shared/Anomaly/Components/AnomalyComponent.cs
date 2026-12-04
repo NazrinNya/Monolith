@@ -186,14 +186,14 @@ public sealed partial class AnomalyComponent : Component
     /// The minimum amount of research points generated per second
     /// </summary>
     [DataField]
-    public int MinPointsPerSecond = 10;
+    public int MinPointsPerSecond = 35; // Mono 10 -> 35
 
     /// <summary>
     /// The maximum amount of research points generated per second
     /// This doesn't include the point bonus for being unstable.
     /// </summary>
     [DataField]
-    public int MaxPointsPerSecond = 70;
+    public int MaxPointsPerSecond = 150; // Mono 70 -> 150
 
     /// <summary>
     /// The multiplier applied to the point value for the

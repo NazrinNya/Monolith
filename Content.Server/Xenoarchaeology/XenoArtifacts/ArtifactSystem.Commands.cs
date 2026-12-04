@@ -1,7 +1,9 @@
 ﻿using System.Linq;
 using Content.Server.Administration;
 using Content.Shared.Administration;
+using Content.Shared.Xenoarchaeology.XenoArtifacts;
 using Robust.Shared.Console;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.Xenoarchaeology.XenoArtifacts;
 
@@ -17,6 +19,9 @@ public partial class ArtifactSystem
 
         _conHost.RegisterCommand("getartifactmaxvalue", "Reports the maximum research point value for a given artifact", "forceartifacteffect <uid>",
             GetArtifactMaxValue);
+
+        _conHost.RegisterCommand("forceartifacteffect", "Creates a new node with specified effect and activates it.", "forceartifacteffect <uid> <effect prototype>",
+            ForceArtifactEffect);
     }
 
     [AdminCommand(AdminFlags.Fun)]
@@ -68,4 +73,38 @@ public partial class ArtifactSystem
         var pointSum = GetResearchPointValue(uid.Value, artifact, true);
         shell.WriteLine($"Max point value for {ToPrettyString(uid.Value)} with {artifact.NodeTree.Count} nodes: {pointSum}");
     }
+
+    // Mono start
+    [AdminCommand(AdminFlags.Fun)]
+    private void ForceArtifactEffect(IConsoleShell shell, string argstr, string[] args)
+    {
+        if (args.Length != 2)
+        {
+            shell.WriteError("Argument length must be 2");
+            return;
+        }
+
+        if (!NetEntity.TryParse(args[0], out var uidNet) || !TryGetEntity(uidNet, out var uid))
+            return;
+
+        if (!TryComp<ArtifactComponent>(uid, out var artifact))
+            return;
+
+        if (_prototype.Index<ArtifactEffectPrototype>(args[1]) is not { } proto)
+            return;
+
+        var node = new ArtifactNode();
+
+        node.Depth = 0;
+        node.Id = GetValidNodeId();
+
+        node.Trigger = GetRandomTrigger(uid.Value, ref node);
+        node.Effect = proto;
+
+        artifact.NodeTree.Add(node);
+
+        EnterNode(uid.Value, ref node);
+        ForceActivateArtifact(uid.Value);
+    }
+    // Mono end
 }

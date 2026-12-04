@@ -25,13 +25,13 @@ public sealed partial class ArtifactComponent : Component
     /// Minimum number of nodes to generate, inclusive
     /// </summary>
     [DataField("nodesMin")]
-    public int NodesMin = 3;
+    public int NodesMin = 5;
 
     /// <summary>
     /// Maximum number of nodes to generate, exclusive
     /// </summary>
     [DataField("nodesMax")]
-    public int NodesMax = 9;
+    public int NodesMax = 12;
     #endregion
 
     /// <summary>
@@ -77,7 +77,7 @@ public sealed partial class ArtifactComponent : Component
     /// Used for calculating the research point value of an artifact node.
     /// </summary>
     [DataField("pointDangerMultiplier"), ViewVariables(VVAccess.ReadWrite)]
-    public float PointDangerMultiplier = 1.8f; // Mono: 1.35 < 1.8 //Note: Why tf does frontier use < instead of -> ???
+    public float PointDangerMultiplier = 1.95f; // Mono: 1.35 < 1.85 //Note: Why tf does frontier use < instead of -> ???
 
     /// <summary>
     /// The sound that plays when an artifact is activated

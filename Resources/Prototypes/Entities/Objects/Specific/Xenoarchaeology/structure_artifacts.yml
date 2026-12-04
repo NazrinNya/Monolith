@@ -72,8 +72,8 @@
   suffix: Simple
   components:
   - type: Artifact
-    nodesMin: 2
-    nodesMax: 5
+    nodesMin: 3
+    nodesMax: 7
 
 - type: entity
   parent: BaseXenoArtifact
@@ -81,8 +81,8 @@
   suffix: Medium
   components:
   - type: Artifact
-    nodesMin: 5
-    nodesMax: 9
+    nodesMin: 6
+    nodesMax: 12
 
 - type: entity
   parent: BaseXenoArtifact
@@ -90,6 +90,6 @@
   suffix: Complex
   components:
   - type: Artifact
-    nodesMin: 9
-    nodesMax: 13
+    nodesMin: 12
+    nodesMax: 17
 

@@ -1,0 +1,197 @@
+- type: artifactEffect
+  id: EffectChemicalPuddleVeryRare
+  targetDepth: 4
+  effectHint: artifact-effect-hint-biochemical
+  components:
+  - type: ChemicalPuddleArtifact
+    chemicalSolution:
+      maxVol: 500
+      canReact: false
+    possibleChemicals:
+    - Ichor
+    - Stimulants
+    - Rhymatine
+    - Mesophenerol
+    - Vestine
+    - Necrosol
+    - Fentanyl
+    - Tazinide
+
+- type: artifactEffect
+  id: EffectRareFaunaSpawn # I beg
+  targetDepth: 5
+  effectHint: artifact-effect-hint-creation
+  components:
+  - type: SpawnArtifact
+    maxSpawns: 3
+    spawns:
+    - id: MobMonolithicGestalt
+      orGroup: fauna
+      maxAmount: 1
+    - id: MobMonolithicGolomRanged
+      orGroup: fauna
+      maxAmount: 1
+    - id: MobMonolithicGolom
+      orGroup: fauna
+      maxAmount: 1
+    - id: MobMonolithicHellLocust
+      orGroup: fauna
+      maxAmount: 2
+    - id: MobArgocyteLeviathingExpeditions
+      orGroup: fauna
+      maxAmount: 1
+    - id: MobRogueSiliconBoss
+      orGroup: fauna
+      maxAmount: 1
+
+- type: artifactEffect
+  id: EffectMonolithCrystalsSpawn
+  targetDepth: 4
+  effectHint: artifact-effect-hint-creation
+  components:
+  - type: SpawnArtifact
+    maxSpawns: 2
+    spawns:
+    - id: MonolithicCrystalSmall
+      maxAmount: 3
+      prob: 0.75
+    - id: MonolithicCrystalMedium
+      maxAmount: 2
+      prob: 0.25
+
+- type: artifactEffect
+  id: EffectMaterialRareSpawn
+  targetDepth: 4
+  effectHint: artifact-effect-hint-creation
+  components:
+  - type: SpawnArtifact
+    maxSpawns: 5
+    spawns:
+    - id: SheetPlastitanium
+      maxAmount: 3
+      prob: 0.65
+    - id: SheetUraniumFissile1
+      maxAmount: 3
+      prob: 0.25
+    - id: SheetIridite1
+      maxAmount: 2
+      prob: 0.15
+
+- type: artifactEffect
+  id: EffectDroneSpawn
+  targetDepth: 10
+  effectHint: artifact-effect-hint-grid-formation
+  components:
+  - type: SpawnArtifact
+    maxSpawns: 1
+    spawns:
+    - id: SpawnDroneQuake   #⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠛⠛⠛⠋⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠙⠛⠛⠛⠿⠻⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+      maxAmount: 1          #⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠋⠀⠀⠀⠀⠀⡀⠠⠤⠒⢂⣉⣉⣉⣑⣒⣒⠒⠒⠒⠒⠒⠒⠒⠀⠀⠐⠒⠚⠻⠿⠿⣿⣿⣿⣿⣿⣿⣿⣿
+      orGroup: drone        #⣿⣿⣿⣿⣿⣿⣿⣿⠏⠀⠀⠀⠀⡠⠔⠉⣀⠔⠒⠉⣀⣀⠀⠀⠀⣀⡀⠈⠉⠑⠒⠒⠒⠒⠒⠈⠉⠉⠉⠁⠂⠀⠈⠙⢿⣿⣿⣿⣿⣿
+    - id: SpawnDroneMauler  #⣿⣿⣿⣿⣿⣿⣿⠇⠀⠀⠀⠔⠁⠠⠖⠡⠔⠊⠀⠀⠀⠀⠀⠀⠀⠐⡄⠀⠀⠀⠀⠀⠀⡄⠀⠀⠀⠀⠉⠲⢄⠀⠀⠀⠈⣿⣿⣿⣿⣿
+      maxAmount: 1          #⣿⣿⣿⣿⣿⣿⠋⠀⠀⠀⠀⠀⠀⠀⠊⠀⢀⣀⣤⣤⣤⣤⣀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠜⠀⠀⠀⠀⣀⡀⠀⠈⠃⠀⠀⠀⠸⣿⣿⣿⣿
+      orGroup: drone        #⣿⣿⣿⣿⡿⠥⠐⠂⠀⠀⠀⠀⡄⠀⠰⢺⣿⣿⣿⣿⣿⣟⠀⠈⠐⢤⠀⠀⠀⠀⠀⠀⢀⣠⣶⣾⣯⠀⠀⠉⠂⠀⠠⠤⢄⣀⠙⢿⣿⣿
+                            #⣿⡿⠋⠡⠐⠈⣉⠭⠤⠤⢄⡀⠈⠀⠈⠁⠉⠁⡠⠀⠀⠀⠉⠐⠠⠔⠀⠀⠀⠀⠀⠲⣿⠿⠛⠛⠓⠒⠂⠀⠀⠀⠀⠀⠀⠠⡉⢢⠙⣿
+                            #⣿⠀⢀⠁⠀⠊⠀⠀⠀⠀⠀⠈⠁⠒⠂⠀⠒⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⢀⣀⡠⠔⠒⠒⠂⠀⠈⠀⡇⣿
+                            #⣿⠀⢸⠀⠀⠀⢀⣀⡠⠋⠓⠤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠀⠀⠀⠀⠈⠢⠤⡀⠀⠀⠀⠀⠀⠀⢠⠀⠀⠀⡠⠀⡇⣿
+                            #⣿⡀⠘⠀⠀⠀⠀⠀⠘⡄⠀⠀⠀⠈⠑⡦⢄⣀⠀⠀⠐⠒⠁⢸⠀⠀⠠⠒⠄⠀⠀⠀⠀⠀⢀⠇⠀⣀⡀⠀⠀⢀⢾⡆⠀⠈⡀⠎⣸⣿
+                            #⣿⣿⣄⡈⠢⠀⠀⠀⠀⠘⣶⣄⡀⠀⠀⡇⠀⠀⠈⠉⠒⠢⡤⣀⡀⠀⠀⠀⠀⠀⠐⠦⠤⠒⠁⠀⠀⠀⠀⣀⢴⠁⠀⢷⠀⠀⠀⢰⣿⣿
+                            #⣿⣿⣿⣿⣇⠂⠀⠀⠀⠀⠈⢂⠀⠈⠹⡧⣀⠀⠀⠀⠀⠀⡇⠀⠀⠉⠉⠉⢱⠒⠒⠒⠒⢖⠒⠒⠂⠙⠏⠀⠘⡀⠀⢸⠀⠀⠀⣿⣿⣿
+                            #⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠑⠄⠰⠀⠀⠁⠐⠲⣤⣴⣄⡀⠀⠀⠀⠀⢸⠀⠀⠀⠀⢸⠀⠀⠀⠀⢠⠀⣠⣷⣶⣿⠀⠀⢰⣿⣿⣿
+                            #⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠁⢀⠀⠀⠀⠀⠀⡙⠋⠙⠓⠲⢤⣤⣷⣤⣤⣤⣤⣾⣦⣤⣤⣶⣿⣿⣿⣿⡟⢹⠀⠀⢸⣿⣿⣿
+                            #⣿⣿⣿⣿⣿⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠑⠀⢄⠀⡰⠁⠀⠀⠀⠀⠀⠈⠉⠁⠈⠉⠻⠋⠉⠛⢛⠉⠉⢹⠁⢀⢇⠎⠀⠀⢸⣿⣿⣿
+                            #⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣀⠈⠢⢄⡉⠂⠄⡀⠀⠈⠒⠢⠄⠀⢀⣀⣀⣰⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⢀⣎⠀⠼⠊⠀⠀⠀⠘⣿⣿⣿
+                            #⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⡀⠉⠢⢄⡈⠑⠢⢄⡀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠁⠀⠀⢀⠀⠀⠀⠀⠀⢻⣿⣿
+                            #⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⣀⡈⠑⠢⢄⡀⠈⠑⠒⠤⠄⣀⣀⠀⠉⠉⠉⠉⠀⠀⠀⣀⡀⠤⠂⠁⠀⢀⠆⠀⠀⢸⣿⣿
+                            #⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣦⣄⡀⠁⠉⠒⠂⠤⠤⣀⣀⣉⡉⠉⠉⠉⠉⢀⣀⣀⡠⠤⠒⠈⠀⠀⠀⠀⣸⣿⣿
+                            #⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣤⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣿⣿⣿
+                            #⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣶⣶⣤⣤⣤⣤⣀⣀⣤⣤⣤⣶⣾⣿⣿⣿⣿⣿
+
+- type: artifactEffect
+  id: EffectNuclearBoom
+  targetDepth: 10
+  effectHint: artifact-effect-hint-destruction
+  components:
+  - type: TriggerArtifact
+  - type: ExplodeOnTrigger
+  - type: Explosive # Same as the nuclear option
+    explosionType: Default
+    totalIntensity: 20000 # ~15 tile radius.
+    intensitySlope: 5
+    maxIntensity: 50
+
+### Utilities
+
+- type: artifactEffect
+  id: EffectShipShield # MS-100 but weaker.
+  targetDepth: 5
+  effectHint: artifact-effect-hint-ship-shield
+  permanentComponents:
+  - type: ApcPowerReceiver
+    powerLoad: 15000
+  - type: Anchorable
+  - type: ShipShieldEmitter
+    damageLimit: 45000
+    healPerSecond: 400
+    damageExp: 1.05 #
+    baseDraw: 15000
+    maxDraw: 50000
+    unpoweredBonus: 3
+    damageOverloadTimePunishment: 80
+    shieldColor: "#FFB6C1"
+    collisionResistanceMultiplier: 0.6
+
+- type: artifactEffect
+  id: EffectHypospray
+  targetDepth: 2
+  effectHint: artifact-effect-hint-hypospray
+  whitelist:
+    components:
+    - Item
+  permanentComponents:
+  - type: SolutionContainerManager
+    solutions:
+      hypospray:
+        maxVol: 50
+  - type: RefillableSolution
+    solution: hypospray
+  - type: ExaminableSolution
+    solution: hypospray
+  - type: Hypospray
+    onlyAffectsMobs: false
+  - type: UseDelay
+    delay: 0.5
+
+- type: artifactEffect
+  id: EffectRPED
+  targetDepth: 2
+  effectHint: artifact-effect-hint-part-exchanger
+  whitelist:
+    components:
+    - Item
+  permanentComponents:
+  - type: PartExchanger
+  - type: Storage
+    grid:
+    - 0,0,5,5
+    quickInsert: true
+    areaInsert: true
+    whitelist:
+      components:
+      - MachinePart
+
+- type: artifactEffect
+  id: EffectLatheUpgrade
+  targetDepth: 2
+  effectHint: artifact-effect-hint-lathe-upgrade
+  whitelist:
+    components:
+    - Item
+  permanentComponents:
+  - type: UpgradedMachine
+    upgrade: lathe-upgrade-artifact
+  - type: LatheUpgrade
+    materialUseMultiplier: 0.75
+    timeMultiplier: 0.5
+
+

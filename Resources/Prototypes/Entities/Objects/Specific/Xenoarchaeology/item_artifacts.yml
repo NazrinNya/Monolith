@@ -72,8 +72,8 @@
   suffix: Simple
   components:
   - type: Artifact
-    nodesMin: 2
-    nodesMax: 5
+    nodesMin: 3
+    nodesMax: 7
 
 - type: entity
   parent: BaseXenoArtifactItem
@@ -81,8 +81,8 @@
   suffix: Medium
   components:
   - type: Artifact
-    nodesMin: 5
-    nodesMax: 9
+    nodesMin: 6
+    nodesMax: 12
 
 - type: entity
   parent: BaseXenoArtifactItem
@@ -90,8 +90,8 @@
   suffix: Complex
   components:
   - type: Artifact
-    nodesMin: 9
-    nodesMax: 13
+    nodesMin: 12
+    nodesMax: 17
 
 # this exists for crafting item artifacts so that the final result can be simple, medium, or complex.
 - type: entity
@@ -100,8 +100,16 @@
   suffix: Varied
   components:
   - type: Artifact
-    nodesMin: 2
-    nodesMax: 13
+    nodesMin: 3
+    nodesMax: 17
+
+- type: entity # Mono - For debugging purposes
+  parent: BaseXenoArtifactItem
+  id: OmniXenoArtifactItem
+  components:
+  - type: Artifact
+    nodesMin: 250
+    nodesMax: 250
 
 - type: entity
   id: ArtifactFragment
@@ -157,7 +165,7 @@
     juiceSolution:
       reagents:
       - ReagentId: Artifexium
-        Quantity: 2 # Frontier 10<2
+        Quantity: 10
   - type: StaticPrice
     price: 0
   - type: StackPrice # Frontier
