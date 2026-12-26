@@ -159,6 +159,21 @@
         tags:
           - SecurityUplink
 
+- type: listing
+  id: UplinkSecurityResearch65000
+  name: uplink-security-research65000-name
+  description: uplink-security-research65000-desc
+  productEntity: ResearchDisk65000
+  cost:
+    FederationMilitaryCredit: 40
+  categories:
+    - UplinkSecurityUtility
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - SecurityUplink
+
 #- type: listing
 #  id: UplinkSecurityMagazineSubsonic
 #  name:  uplink-subsonic-mag-name
