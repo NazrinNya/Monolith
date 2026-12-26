@@ -28550,3 +28550,16 @@ Entries:
   id: 3042
   time: '2026-12-26T13:47:09.0000000+00:00'
   url: https://github.com/Monolith-Station/Monolith/pull/5315
+- author: SuperGDPWYL
+  changes:
+    - type: Add
+      message: >-
+        The TSFMC can now purchase research disks worth 65,000 points for 40 FMC
+        each.
+    - type: Tweak
+      message: >-
+        Vaults and Caches should now spawn more often, having a cooldown of 1
+        hour (was 4).
+  id: 3043
+  time: '2026-12-26T21:51:23.0000000+00:00'
+  url: https://github.com/Monolith-Station/Monolith/pull/5320
