@@ -28563,3 +28563,53 @@ Entries:
   id: 3043
   time: '2026-12-26T21:51:23.0000000+00:00'
   url: https://github.com/Monolith-Station/Monolith/pull/5320
+- author: SuperGDPWYL
+  changes:
+    - type: Tweak
+      message: >-
+        PDV now start with an extra 25 DC, but no longer get free PDV guns in
+        loadout. Spend DC on them or take a civilian gun (AK-220/AKM) and use
+        the DC elsewhere!
+    - type: Tweak
+      message: >-
+        Did a pass of the pricing of PDV weaponry. It's now more expensive, for
+        the most part, though the AKM, VT-7 and energy sword are now cheaper.
+    - type: Tweak
+      message: Voice mask and advanced nanite applicator now only cost 10 DC.
+    - type: Tweak
+      message: >-
+        PDV can no longer print the energy sword, energy dagger, VT-7, C-20r,
+        Vympel, Pulsar or Python.
+    - type: Tweak
+      message: Advanced jaws no longer cost adamantite to print.
+    - type: Tweak
+      message: Pirate hoverbike is now PDV.
+    - type: Tweak
+      message: The MLA-73 and Atreides have received fire-rate buffs.
+    - type: Tweak
+      message: The L6B SAW has received a damage buff.
+    - type: Tweak
+      message: The EMAG now only costs 5 DC since it's practically useless.
+    - type: Tweak
+      message: The advanced defibrillator now only costs 20 DC.
+    - type: Tweak
+      message: PDV now spawn with voice masks.
+    - type: Tweak
+      message: PDV can now purchase the disposable Panzero MANPAT for 20 DC.
+    - type: Tweak
+      message: The PDV can now purchase dirty bombs as well as the AK-220 for 5 DC.
+    - type: Tweak
+      message: Dirty bombs are now PDV contraband.
+    - type: Tweak
+      message: >-
+        With the exceptions of the L6 and china lake, uplinked PDV weapons are
+        no longer bundled.
+    - type: Remove
+      message: C-20r tech disks are no longer obtainable.
+    - type: Remove
+      message: >-
+        Subsonic ammo is no longer obtainable from the uplink, and the WSPR now
+        starts with regular FMJ.
+  id: 3044
+  time: '2026-12-26T21:51:32.0000000+00:00'
+  url: https://github.com/Monolith-Station/Monolith/pull/5299
