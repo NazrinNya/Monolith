@@ -224,6 +224,7 @@
   - type: PointLight
     color: "#C92BCC"
   - type: GatheringProjectile
+    amount: 2 # Gather two entities total, piercing one gatherable entity.
   - type: MiningGatheringSoft
   - type: MiningGatheringHard
 

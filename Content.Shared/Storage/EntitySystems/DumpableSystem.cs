@@ -1,5 +1,7 @@
 using System.Linq;
+using Content.Shared.DeviceLinking.Events;
 using Content.Shared.DoAfter;
+using Content.Shared.DeviceLinking;
 using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Content.Shared.Storage.Components;
@@ -17,10 +19,12 @@ public sealed partial class DumpableSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedDeviceLinkSystem _deviceLink = default!;
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
 
     private EntityQuery<ItemComponent> _itemQuery;
+    public static readonly ProtoId<SinkPortPrototype> DumpPort = "Dump"; // Mono
 
     public override void Initialize()
     {
@@ -30,6 +34,8 @@ public sealed partial class DumpableSystem : EntitySystem
         SubscribeLocalEvent<DumpableComponent, GetVerbsEvent<AlternativeVerb>>(AddDumpVerb);
         SubscribeLocalEvent<DumpableComponent, GetVerbsEvent<UtilityVerb>>(AddUtilityVerbs);
         SubscribeLocalEvent<DumpableComponent, DumpableDoAfterEvent>(OnDoAfter);
+        SubscribeLocalEvent<DumpableComponent, SignalReceivedEvent>(OnSignal); // Mono
+        SubscribeLocalEvent<DumpableComponent, ComponentStartup>(OnStartup); // Mono
     }
 
     private void OnAfterInteract(EntityUid uid, DumpableComponent component, AfterInteractEvent args)
@@ -125,19 +131,25 @@ public sealed partial class DumpableSystem : EntitySystem
         });
     }
 
+    // Mono start
     private void OnDoAfter(EntityUid uid, DumpableComponent component, DumpableDoAfterEvent args)
     {
         if (args.Handled || args.Cancelled || !TryComp<StorageComponent>(uid, out var storage) || storage.Container.ContainedEntities.Count == 0 || args.Args.Target is not { } target)
             return;
 
-        var dumpQueue = new Queue<EntityUid>(storage.Container.ContainedEntities);
+        Dump((uid, storage, component), args.Args.User, target);
+    }
 
-        var evt = new DumpEvent(dumpQueue, args.Args.User, false, false);
+    private void Dump(Entity<StorageComponent, DumpableComponent> ent, EntityUid user, EntityUid target)
+    {
+        var dumpQueue = new Queue<EntityUid>(ent.Comp1.Container.ContainedEntities);
+
+        var evt = new DumpEvent(dumpQueue, user, false, false);
         RaiseLocalEvent(target, ref evt);
 
         if (!evt.Handled)
         {
-            var targetPos = _transformSystem.GetWorldPosition(uid);
+            var targetPos = _transformSystem.GetWorldPosition(ent);
 
             foreach (var entity in dumpQueue)
             {
@@ -150,7 +162,21 @@ public sealed partial class DumpableSystem : EntitySystem
 
         if (evt.PlaySound)
         {
-            _audio.PlayPredicted(component.DumpSound, uid, args.User);
+            _audio.PlayPredicted(ent.Comp2.DumpSound, ent, user);
         }
     }
+
+    private void OnStartup(Entity<DumpableComponent> ent, ref ComponentStartup args)
+    {
+        _deviceLink.EnsureSinkPorts(ent, DumpPort);
+    }
+
+    private void OnSignal(Entity<DumpableComponent> ent, ref SignalReceivedEvent ev)
+    {
+        if (ev.Port != DumpPort || !TryComp<StorageComponent>(ent, out var storage) || storage.Container.ContainedEntities.Count == 0 )
+            return;
+
+        Dump((ent, storage, ent.Comp), ent, ent);
+    }
+    // Mono end
 }

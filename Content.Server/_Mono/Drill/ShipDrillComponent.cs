@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared.Maps;
+using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Mono.Drill;
@@ -15,6 +16,12 @@ public sealed partial class ShipDrillComponent : Component
 
     [DataField]
     public Vector2 DrillSize = new(2f, 2f);
+
+    /// <summary>
+    /// Which target grids can be drilled. Null allows any grid except the drill's own.
+    /// </summary>
+    [DataField]
+    public EntityWhitelist? GridWhitelist;
 
     [DataField]
     public List<ProtoId<ContentTileDefinition>>? TileWhitelist =
