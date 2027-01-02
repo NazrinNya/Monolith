@@ -83,6 +83,9 @@
   components:
     - type: Anchorable
       delay: 10
+      flags:
+        - Anchorable
+        - Unanchorable
     - type: PowerSupplier
       supplyRate: 200000
       supplyRampRate: 100000
