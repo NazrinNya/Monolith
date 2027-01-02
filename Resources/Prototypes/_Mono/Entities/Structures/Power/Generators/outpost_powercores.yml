@@ -47,9 +47,10 @@
       energy: 1.5
     - type: LitOnPowered
     - type: Appearance
-    - type: AmbientOnPowered
     - type: Anchorable
-      delay: 10
+      flags:
+        - Anchorable
+    - type: AmbientOnPowered
     - type: Explosive
       explosionType: Default
       totalIntensity: 1600
@@ -70,5 +71,19 @@
     - type: ShipRepairable
       repairTime: 30
       repairCost: 150
-# visuals are broken but this thing is going to be unanchorable anyway so who cares
-## this probably is a problem with my implementation of the enum anchored visual system
+
+- type: entity
+  id: MachineOutpostCoreAnchorable
+  parent: MachineOutpostCore
+  name: B.R0-200k Bluespace Reactor
+  description: A modified FTL drive, safely refitted to release large amounts of power consistently. This one seems to generate less power
+  suffix: 200kw, Anchorable
+  placement:
+    mode: SnapgridCenter
+  components:
+    - type: Anchorable
+      delay: 10
+    - type: PowerSupplier
+      supplyRate: 200000
+      supplyRampRate: 100000
+      supplyRampTolerance: 200

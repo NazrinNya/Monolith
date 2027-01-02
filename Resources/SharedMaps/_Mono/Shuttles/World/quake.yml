@@ -1987,7 +1987,7 @@ entities:
     - type: Transform
       pos: 2.5,-1.5
       parent: 1
-- proto: MachineOutpostCore
+- proto: MachineOutpostCoreAnchorable
   entities:
   - uid: 335
     components:
